@@ -39,6 +39,10 @@ app.post("/",function(req,res){
 
 
 // -----------------LISTEN------------------------
-app.listen(process.env.PORT || 3000,function(){
-    console.log("Listening at port 3000");
-})
+   if (require.main === module) {
+    app.listen(process.env.PORT || 3000, function () {
+        console.log("Listening at port 3000");
+    });
+  }
+ 
+  module.exports = app;
